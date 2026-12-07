@@ -29,16 +29,6 @@
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1230;--bg-grad:linear-gradient(180deg,#0B1230 0%,#111A3F 100%);
-  --surface:rgba(255,255,255,.04);--surface-2:rgba(255,255,255,.07);--line:rgba(143,166,255,.18);
-  --ink:#FFFFFF;--body:#D6DDF7;--mut:#A9B6E8;
-  --acc:#8FA6FF;--acc2:#8FA6FF;--glow:#4F6BFF;
-  --grad:linear-gradient(100deg,#3D5BFF,#4F6BFF);
-  --tg1:#8FA6FF;--tg2:#B7C5FF;
-  --btn-ink:#FFFFFF;--ok:#4ADE80;--nav:rgba(11,18,48,.85);
-  color-scheme:dark;
-}}
 :root[data-theme="dark"]{
   --bg:#0B1230;--bg-grad:linear-gradient(180deg,#0B1230 0%,#111A3F 100%);
   --surface:rgba(255,255,255,.04);--surface-2:rgba(255,255,255,.07);--line:rgba(143,166,255,.18);
@@ -265,7 +255,7 @@ button.btn.pri{color:var(--btn-ink)}
 .srcs p{margin:0;font-size:15px;white-space:pre-line}
 mark{background:#DCE4FF;color:inherit;border-radius:3px;padding:0 2px}
 :root[data-theme="dark"] mark{background:rgba(143,166,255,.28)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) mark{background:rgba(143,166,255,.28)}}
+:root[data-theme="dark"] mark{background:rgba(143,166,255,.28)}
 .conf{font:400 13px var(--mono);color:var(--mut);margin:14px 0 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .two>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -338,7 +328,7 @@ mark{background:#DCE4FF;color:inherit;border-radius:3px;padding:0 2px}
 (function(){
   var d=document.documentElement;
   var b=document.getElementById('theme');
-  function cur(){var t=d.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+  function cur(){return d.getAttribute('data-theme')||'light'}
   try{var s=localStorage.getItem('theme');if(s)d.setAttribute('data-theme',s)}catch(e){}
   function lab(){b.textContent=cur()==='dark'?'light mode':'dark mode'}
   lab();

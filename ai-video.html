@@ -232,7 +232,7 @@
 (function(){
   var d=document.documentElement;d.classList.add('js');
   var b=document.getElementById('theme'),lbs=document.querySelectorAll('.lsw button');
-  function cur(){var t=d.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+  function cur(){return d.getAttribute('data-theme')||'light'}
   function lab(){b.textContent=cur()==='dark'?'light mode':'dark mode'}
   lab();
   b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}lab()});

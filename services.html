@@ -249,7 +249,7 @@
 (function(){
   var d=document.documentElement;d.classList.add('js');
   var b=document.getElementById('theme'),lbs=document.querySelectorAll('.lsw button');
-  function cur(){var t=d.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+  function cur(){return d.getAttribute('data-theme')||'light'}
   try{var s=localStorage.getItem('theme');if(s)d.setAttribute('data-theme',s)}catch(e){}
   function lab(){b.textContent=cur()==='dark'?'light mode':'dark mode'}
   lab();
